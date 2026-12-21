@@ -1,0 +1,158 @@
+<html>
+<head>
+    <title>Student Academic Performance Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1 id="main-heading">Student Academic Performance Dashboard</h1>
+
+    <form id="dashboard-form" onsubmit="calculatePerformance(event)">
+        <div class="flex-section">
+            <div class="form-group">
+                <label for="studentName">Student Name:</label>
+                <input type="text" id="studentName" placeholder="Enter full name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="studentId">Student ID:</label>
+                <input type="number" id="studentId" placeholder="e.g. 101" min="1" required>
+            </div>
+
+            <div class="form-group">
+                <label for="course">Course:</label>
+                <select id="course" required>
+                    <option value="">-- Select Course --</option>
+                    <option value="BCA">BCA</option>
+                    <option value="B.Sc CS">B.Sc CS</option>
+                    <option value="B.Tech IT">B.Tech IT</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <span>Gender:</span>
+                <label><input type="radio" name="gender" value="Male" checked> Male</label>
+                <label><input type="radio" name="gender" value="Female"> Female</label>
+                <label><input type="radio" name="gender" value="Other"> Other</label>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <span>Subjects:</span>
+            <label><input type="checkbox" class="subject-check" value="Programming" checked> Programming</label>
+            <label><input type="checkbox" class="subject-check" value="Statistics" checked> Statistics</label>
+            <label><input type="checkbox" class="subject-check" value="Networking" checked> Networking</label>
+        </div>
+
+        <div class="flex-section">
+            <div class="form-group">
+                <label for="marks1">Subject 1 Marks (0-100):</label>
+                <input type="number" id="marks1" min="0" max="100" placeholder="0-100" required>
+            </div>
+
+            <div class="form-group">
+                <label for="marks2">Subject 2 Marks (0-100):</label>
+                <input type="number" id="marks2" min="0" max="100" placeholder="0-100" required>
+            </div>
+
+            <div class="form-group">
+                <label for="marks3">Subject 3 Marks (0-100):</label>
+                <input type="number" id="marks3" min="0" max="100" placeholder="0-100" required>
+            </div>
+        </div>
+
+        <button type="submit" id="submit-btn">Calculate Performance</button>
+    </form>
+
+    <div id="output-box" class="output-panel"></div>
+
+    <script>
+        alert("Welcome to the Student Academic Performance Dashboard!");
+        var wantsToCalculate = confirm("Do you want to calculate your academic performance?");
+
+        if (wantsToCalculate) {
+            var promptedName = prompt("Enter student name:");
+            if (promptedName && promptedName.trim() !== "") {
+                document.getElementById("studentName").value = promptedName.trim();
+            }
+        }
+
+        function calculatePerformance(event) {
+            event.preventDefault();
+
+            var name = document.getElementById("studentName").value.trim();
+            var id = document.getElementById("studentId").value;
+            var course = document.getElementById("course").value;
+
+            var genderInputs = document.getElementsByName("gender");
+            var gender = "";
+            for (var i = 0; i < genderInputs.length; i++) {
+                if (genderInputs[i].checked) {
+                    gender = genderInputs[i].value;
+                }
+            }
+
+            var subjectInputs = document.getElementsByClassName("subject-check");
+            var subjects = [];
+            for (var j = 0; j < subjectInputs.length; j++) {
+                if (subjectInputs[j].checked) {
+                    subjects.push(subjectInputs[j].value);
+                }
+            }
+
+            var m1 = Number(document.getElementById("marks1").value);
+            var m2 = Number(document.getElementById("marks2").value);
+            var m3 = Number(document.getElementById("marks3").value);
+
+            var outputBox = document.getElementById("output-box");
+
+            if (
+                isNaN(m1) || isNaN(m2) || isNaN(m3) ||
+                m1 < 0 || m1 > 100 ||
+                m2 < 0 || m2 > 100 ||
+                m3 < 0 || m3 > 100
+            ) {
+                outputBox.innerHTML = "<p class='error-msg'>Error: All marks must be between 0 and 100.</p>";
+                return;
+            }
+
+            var totalMarks = m1 + m2 + m3;
+            var averageMarks = totalMarks / 3;
+            var passedAllSubjects = (m1 >= 40) && (m2 >= 40) && (m3 >= 40);
+
+            var grade = "";
+            if (averageMarks >= 90) {
+                grade = "A+";
+            } else if (averageMarks >= 80) {
+                grade = "A";
+            } else if (averageMarks >= 70) {
+                grade = "B";
+            } else if (averageMarks >= 60) {
+                grade = "C";
+            } else if (averageMarks >= 40) {
+                grade = "D";
+            } else {
+                grade = "Fail";
+            }
+
+            var eligibility = (passedAllSubjects && averageMarks >= 40)
+                ? "Eligible for Next Semester"
+                : "Not Eligible for Next Semester";
+
+            var resultStatus = passedAllSubjects ? "Pass" : "Fail";
+
+            outputBox.innerHTML =
+                "<h3>Performance Summary</h3>" +
+                "<p><strong>Name:</strong> " + name + "</p>" +
+                "<p><strong>Student ID:</strong> " + id + "</p>" +
+                "<p><strong>Course:</strong> " + course + "</p>" +
+                "<p><strong>Gender:</strong> " + gender + "</p>" +
+                "<p><strong>Subjects:</strong> " + (subjects.length > 0 ? subjects.join(", ") : "None selected") + "</p>" +
+                "<p><strong>Total Marks:</strong> " + totalMarks + " / 300</p>" +
+                "<p><strong>Average Marks:</strong> " + averageMarks.toFixed(2) + "</p>" +
+                "<p><strong>Grade:</strong> " + grade + "</p>" +
+                "<p><strong>Result:</strong> " + resultStatus + "</p>" +
+                "<p><strong>Semester Status:</strong> " + eligibility + "</p>";
+        }
+    </script>
+</body>
+</html>

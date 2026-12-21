@@ -1,0 +1,86 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: whitesmoke;
+    color: darkslategray;
+    margin: 20px;
+}
+
+#main-heading {
+    text-align: center;
+    color: navy;
+    font-size: 30px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+#dashboard-form {
+    background-color: white;
+    border: 2px solid navy;
+    border-radius: 8px;
+    padding: 20px;
+    width: 80%;
+    margin: 0 auto 20px auto;
+}
+
+.flex-section {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.form-group {
+    flex: 1 1 220px;
+    margin-bottom: 12px;
+}
+
+label {
+    font-weight: bold;
+    margin-right: 8px;
+}
+
+input[type="text"],
+input[type="number"],
+select {
+    width: 100%;
+    height: 36px;
+    padding: 6px 10px;
+    border: 1px solid gray;
+    border-radius: 4px;
+    background-color: ghostwhite;
+}
+
+input[type="text"]:hover,
+input[type="number"]:hover,
+select:hover {
+    border-color: royalblue;
+}
+
+#submit-btn {
+    background-color: navy;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+#submit-btn:hover {
+    background-color: royalblue;
+}
+
+.output-panel {
+    width: 80%;
+    margin: 0 auto;
+    padding: 18px;
+    background-color: aliceblue;
+    border: 1px solid steelblue;
+    border-radius: 8px;
+}
+
+.error-msg {
+    color: crimson;
+    font-weight: bold;
+}

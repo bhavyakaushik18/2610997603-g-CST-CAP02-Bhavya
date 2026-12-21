@@ -1,0 +1,17 @@
+* {color: darkgrey;}
+
+
+p {color: darkgreen;}
+
+#main-heading {background-color: lightblue;}
+
+
+.event-info {background-color: lightyellow;}
+
+
+#main-heading, p {background-color: lightgrey;}
+
+
+.event-name {color: blue;}
+
+.event-venue {color: red;}
